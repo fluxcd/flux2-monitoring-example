@@ -829,7 +829,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"kustomization\",result!=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"kustomization\",result!=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful reconciliations ",
@@ -839,7 +839,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"kustomization\",result=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"kustomization\",result=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed reconciliations ",
@@ -959,7 +959,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"gitrepository\",result!=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"gitrepository\",result!=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful git pulls",
@@ -969,7 +969,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"gitrepository\",result=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"gitrepository\",result=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed git pulls",
@@ -1065,7 +1065,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"ocirepository\",result!=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"ocirepository\",result!=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful oci pulls",
@@ -1075,7 +1075,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"ocirepository\",result=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"ocirepository\",result=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed oci pulls",
@@ -1171,7 +1171,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmrepository\",result!=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmrepository\",result!=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful helm pulls",
@@ -1181,7 +1181,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmrepository\",result=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmrepository\",result=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed helm pulls",
@@ -1277,7 +1277,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"bucket\",result!=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"bucket\",result!=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful bucket pulls",
@@ -1287,7 +1287,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"bucket\",result=\"error\"}[1m]))",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"bucket\",result=\"error\"}[$__rate_interval])) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed bucket pulls",
@@ -1406,7 +1406,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "histogram_quantile(0.50, sum(rate(controller_runtime_reconcile_time_seconds_bucket{controller=\"helmrelease\"}[5m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(controller_runtime_reconcile_time_seconds_bucket{namespace=\"$namespace\",controller=\"helmrelease\"}[5m])) by (le))",
           "hide": true,
           "interval": "",
           "legendFormat": "P50",
@@ -1416,7 +1416,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "histogram_quantile(0.90, sum(rate(controller_runtime_reconcile_time_seconds_bucket{controller=\"helmrelease\"}[5m])) by (le))",
+          "expr": "histogram_quantile(0.90, sum(rate(controller_runtime_reconcile_time_seconds_bucket{namespace=\"$namespace\",controller=\"helmrelease\"}[5m])) by (le))",
           "hide": true,
           "interval": "",
           "legendFormat": "P90",
@@ -1426,7 +1426,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "histogram_quantile(0.99, sum(rate(controller_runtime_reconcile_time_seconds_bucket{controller=\"helmrelease\"}[5m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(controller_runtime_reconcile_time_seconds_bucket{namespace=\"$namespace\",controller=\"helmrelease\"}[5m])) by (le))",
           "hide": false,
           "interval": "",
           "legendFormat": "P99",
@@ -1522,7 +1522,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmrelease\",result!=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmrelease\",result!=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful reconciliations ",
@@ -1532,7 +1532,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmrelease\",result=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmrelease\",result=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed reconciliations ",
@@ -1628,7 +1628,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmchart\",result!=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmchart\",result!=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "successful chart pulls",
@@ -1638,7 +1638,7 @@
           "datasource": {
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sum(increase(controller_runtime_reconcile_total{controller=\"helmchart\",result=\"error\"}[1m])) by (controller)",
+          "expr": "sum(rate(controller_runtime_reconcile_total{namespace=\"$namespace\",controller=\"helmchart\",result=\"error\"}[$__rate_interval])) by (controller) * 60",
           "format": "time_series",
           "interval": "",
           "legendFormat": "failed chart pulls",

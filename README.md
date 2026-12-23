@@ -14,6 +14,7 @@ Components:
 * **Promtail** - collects the logs from the Flux controllers
 * **Loki** - stores the logs collected by Promtail
 * **Grafana** dashboards - displays the Flux control plane resource usage, reconciliation stats and logs
+* **PrometheusRule** - alerts when Flux resources remain not ready for 10 minutes
 
 ## Quickstart
 

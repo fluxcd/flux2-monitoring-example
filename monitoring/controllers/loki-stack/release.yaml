@@ -71,11 +71,15 @@ spec:
         enable_api: true
     minio:
       enabled: true
+      persistence:
+        enabled: false
     lokiCanary:
       enabled: false
     deploymentMode: SingleBinary
     singleBinary:
       replicas: 1
+      persistence:
+        enabled: false
     # Zero out replica counts of other deployment modes
     backend:
       replicas: 0

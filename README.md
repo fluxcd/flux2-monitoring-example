@@ -15,6 +15,8 @@ Components:
 * **Loki** - stores the logs collected by Promtail
 * **Grafana** dashboards - displays the Flux control plane resource usage, reconciliation stats and logs
 
+Loki and its bundled MinIO object store use ephemeral storage in this example; logs may be lost when their pods are recreated.
+
 ## Quickstart
 
 ### Create a Kubernetes cluster
